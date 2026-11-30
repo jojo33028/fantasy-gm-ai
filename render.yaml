@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: fantasy-gm-ai
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: fantasy-gm-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: YAHOO_CLIENT_ID
+        sync: false
+      - key: YAHOO_CLIENT_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/fantasy_gm.sqlite3
+      - key: APP_BASE_URL
+        sync: false
